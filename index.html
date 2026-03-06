@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính lãi suất vay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-badge">TC</div>
+      <div>
+        <h1>Lac Calculator</h1>
+        <p class="subtitle">Công cụ tính khoản vay theo dư nợ giảm dần và dư nợ đều</p>
+      </div>
+    </div>
+
+    <div class="user-box">
+      <span id="welcomeUser">Xin chào</span>
+      <button id="logoutBtn" class="btn btn-danger">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label">TÍNH TOÁN KHOẢN VAY</p>
+        <h2>Chủ động kế hoạch tài chính của bạn</h2>
+        <p>
+          Nhập số tiền vay, thời hạn và lãi suất để xem chi tiết lịch thanh toán.
+          Giao diện hỗ trợ hai phương thức phổ biến: dư nợ giảm dần và dư nợ đều.
+        </p>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="left-panel card">
+        <div class="card-header">
+          <h3>Thông tin khoản vay</h3>
+          <p>Điền các thông tin cần thiết để bắt đầu tính toán</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="loanAmount">Số tiền vay (VNĐ)</label>
+            <input type="number" id="loanAmount" placeholder="Ví dụ: 100000000" />
+          </div>
+
+          <div class="form-group">
+            <label for="loanTerm">Thời hạn vay (tháng)</label>
+            <input type="number" id="loanTerm" placeholder="Ví dụ: 12" />
+          </div>
+
+          <div class="form-group">
+            <label for="interestRate">Lãi suất năm (%)</label>
+            <input type="number" id="interestRate" placeholder="Ví dụ: 12" step="0.01" />
+          </div>
+
+          <div class="form-group">
+            <label for="loanType">Hình thức tính</label>
+            <select id="loanType">
+              <option value="giamDan">Dư nợ giảm dần</option>
+              <option value="deu">Dư nợ đều</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Lưu ý:</strong>
+          <p>
+            Dư nợ giảm dần: tiền lãi giảm theo thời gian.  
+            Dư nợ đều: số tiền phải trả mỗi tháng gần như cố định.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <button id="calculateBtn" class="btn btn-primary">Tính ngay</button>
+          <button id="resetBtn" class="btn btn-secondary">Nhập lại</button>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="card result-overview">
+          <div class="card-header">
+            <h3>Tổng quan khoản vay</h3>
+            <p>Kết quả tóm tắt sau khi tính toán</p>
+          </div>
+
+          <div id="summary" class="summary-box">
+            <div class="summary-item">
+              <span>Tổng tiền vay</span>
+              <strong id="sumLoan">0 VNĐ</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Tổng tiền lãi</span>
+              <strong id="sumInterest">0 VNĐ</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Tổng phải trả</span>
+              <strong id="sumTotal">0 VNĐ</strong>
+            </div>
+
+            <div class="summary-item highlight">
+              <span>Kỳ thanh toán đầu tiên</span>
+              <strong id="firstPayment">0 VNĐ</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mini-info">
+          <h4>Gợi ý sử dụng</h4>
+          <ul>
+            <li>Nhập số tiền vay chính xác</li>
+            <li>Chọn đúng số tháng vay</li>
+            <li>Điền lãi suất theo năm</li>
+            <li>So sánh 2 cách tính để chọn phương án phù hợp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="card-header">
+        <h3>Lịch thanh toán chi tiết</h3>
+        <p>Bảng mô phỏng số tiền gốc, lãi và dư nợ còn lại theo từng tháng</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tháng</th>
+              <th>Gốc phải trả</th>
+              <th>Lãi phải trả</th>
+              <th>Tổng phải trả</th>
+              <th>Dư nợ còn lại</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
